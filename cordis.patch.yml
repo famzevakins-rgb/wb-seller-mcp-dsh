@@ -1,0 +1,28 @@
+# Wildberries seller cabinet: read + guarded write access through the official
+# Seller API. The MCP server is a single stdlib-only Python file, launched by
+# uv; the token is read by the server from %USERPROFILE%\.wb-seller\token and is
+# never placed in this patch or in the conversation.
+- insert:
+    - id: wb-seller-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: wbseller
+        transport: stdio
+        command: uv
+        args:
+          - run
+          - --no-project
+          - --python
+          - "3.13"
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('wb-seller-mcp-dsh/package.json'), '..', 'server', 'wb_seller_mcp.py')"
+        failOnStartupError: false
+
+    # Operating rules for the agent: dry-run first, explicit apply, no secrets.
+    - id: wb-seller-skill
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: wb-seller
+        includeDefaultRoots: false
+        watch: false
+        customSkillDirs:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('wb-seller-mcp-dsh/package.json'), '..', 'skills')"

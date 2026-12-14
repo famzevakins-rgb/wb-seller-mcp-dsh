@@ -1,0 +1,25 @@
+# Secrets: the WB Seller token and its directory must never be committed
+.wb-seller/
+token
+*.token
+.env
+.env.*
+
+# Local runtime state (SQLite audit log, autoreply rules/schedule)
+state.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

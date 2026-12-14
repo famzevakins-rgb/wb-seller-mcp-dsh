@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Wildberries seller cabinet",
+    "description": "Cards, prices, FBS stocks, review replies, statistics and unit economics for a Wildberries seller cabinet over the official Seller API. Writes happen only after confirmation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

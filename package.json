@@ -1,0 +1,48 @@
+{
+  "name": "wb-seller-mcp-dsh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wildberries seller cabinet for DeepSeek Harness: cards, prices, stocks, review replies, statistics and unit economics over the official Seller API.",
+  "license": "MIT",
+  "author": "famzevakins-rgb",
+  "homepage": "https://github.com/famzevakins-rgb/wb-seller-mcp-dsh#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famzevakins-rgb/wb-seller-mcp-dsh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/famzevakins-rgb/wb-seller-mcp-dsh/issues"
+  },
+  "keywords": [
+    "wildberries",
+    "wb",
+    "seller-api",
+    "mcp",
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "e-commerce"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "server",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
