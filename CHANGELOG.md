@@ -3,6 +3,16 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии — по [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [0.1.1] — 2026-12-14
+
+### Изменено
+
+- Добавлен дисклеймер о непричастности к Wildberries в README (RU/EN),
+  `docs/DETAIL.md`, `locale/ru.json`, `locale/en.json`, `package.json`
+  и навык `wb-seller`.
+- Формулировка «официальный Seller API» заменена на «публичный Seller API».
+- В README добавлен раздел «Ответственность и лимиты».
+
 ## [0.1.0] — 2026-12-14
 
 Первый публичный выпуск.

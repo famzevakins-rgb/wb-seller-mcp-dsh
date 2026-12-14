@@ -4,9 +4,16 @@
 **личный кабинет продавца Wildberries как 23 MCP-инструмента** для агента.
 
 Карточки, цены и скидки, остатки FBS, отзывы и автоответы, статистика заказов
-и выкупов, финансовые отчёты и юнит-экономика — через официальный
+и выкупов, финансовые отчёты и юнит-экономика — через публичный
 [Seller API](https://dev.wildberries.ru/). Сервер — один файл на Python без
 зависимостей, общается по stdio.
+
+> **Дисклеймер.** Это неофициальный open-source проект. Он не связан с
+> ООО «Вайлдберриз», не одобрен и не поддерживается Wildberries.
+> Wildberries и WB — товарные знаки ООО «Вайлдберриз» и используются здесь
+> только для обозначения совместимости с Seller API. Плагин работает
+> локально под токеном самого продавца и не является сервисом для
+> управления чужими кабинетами.
 
 **Главный принцип:** любая запись в кабинет по умолчанию работает как
 локальный `dry run` и выполняется только после явного `apply: true`.
@@ -130,6 +137,24 @@
 Если токен попал в чат, лог или коммит — отзовите его в кабинете WB и
 выпустите новый. Подробнее — в [SECURITY.md](SECURITY.md).
 
+## Ответственность и лимиты
+
+- Плагин работает только с тем кабинетом, чей токен ему передан. Все
+  запросы к Seller API выполняются от имени владельца токена, и
+  ответственность за изменения в кабинете (цены, остатки, карточки,
+  ответы на отзывы) несёт владелец кабинета.
+- Соблюдайте условия использования Seller API и лимиты запросов
+  Wildberries. При превышении лимитов или подозрительной активности
+  Wildberries вправе ограничить действие токена. Сервер сам выдерживает
+  паузу и повторяет запрос при ответе `429`, но не гарантирует соблюдение
+  лимитов при массовых операциях.
+- Используйте токен с минимально необходимым набором прав и отзывайте
+  его, когда он больше не нужен.
+- Автор не связан с ООО «Вайлдберриз» и не несёт ответственности за
+  действия пользователей плагина и последствия применения
+  инструментов. Программа предоставляется «как есть», без гарантий —
+  см. [LICENSE](LICENSE).
+
 ## Структура репозитория
 
 ```
@@ -182,6 +207,14 @@ statistics, finance reports, cost and margin). Single-file stdlib-only Python
 server over stdio; token is read from `WB_SELLER_TOKEN` or
 `%USERPROFILE%\.wb-seller\token` and never stored in the repo. Every write
 defaults to a dry run and requires `apply: true`.
+
+**Disclaimer.** This is an unofficial open-source project. It is not
+affiliated with, endorsed by, or supported by Wildberries (ООО «Вайлдберриз»).
+"Wildberries" and "WB" are trademarks of their respective owner and are used
+only to indicate compatibility with the Seller API. The plugin runs locally
+under the seller's own token and is not a service for managing third-party
+seller accounts. It is provided "as is", without warranty of any kind — see
+[LICENSE](LICENSE).
 
 ## Лицензия
 

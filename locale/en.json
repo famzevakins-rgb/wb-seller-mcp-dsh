@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Wildberries seller cabinet",
-    "description": "Cards, prices, FBS stocks, review replies, statistics and unit economics for a Wildberries seller cabinet over the official Seller API. Writes happen only after confirmation.",
+    "description": "Unofficial plugin for a Wildberries seller cabinet: cards, prices, FBS stocks, review replies, statistics and unit economics over the public Seller API. Writes happen only after confirmation. Not affiliated with Wildberries.",
     "detail": "docs/DETAIL.md"
   }
 }

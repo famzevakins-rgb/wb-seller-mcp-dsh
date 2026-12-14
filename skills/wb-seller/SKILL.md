@@ -5,8 +5,10 @@ description: Use this skill for any task touching the operator's own Wildberries
 
 # Wildberries seller cabinet
 
-Read and guarded write access to the operator's own cabinet through the official
-Seller API. Tools are `mcp__wbseller__*`.
+Read and guarded write access to the operator's own cabinet through the public
+Seller API. Tools are `mcp__wbseller__*`. Unofficial project, not affiliated
+with Wildberries; the operator is responsible for all writes made with their
+token.
 
 ## Start here
 
